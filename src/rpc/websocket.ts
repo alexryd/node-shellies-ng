@@ -142,7 +142,7 @@ export class WebSocketRpcHandler extends RpcHandler {
   protected awaitConnect(): Promise<void> {
     const s = this.socket;
 
-    if (s.readyState === WebSocket.CONNECTED) {
+    if (s.readyState === WebSocket.OPEN) {
       // we're already connected
       return Promise.resolve();
     } else if (s.readyState !== WebSocket.CONNECTING) {
@@ -202,6 +202,7 @@ export class WebSocketRpcHandler extends RpcHandler {
         await this.connect();
       } catch (e) {
         this.emit('error', e as Error);
+        this.scheduleConnect();
       }
     }, interval);
 
